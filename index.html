@@ -82,8 +82,8 @@
     .hints { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 12px; color: var(--muted); align-items: center; }
     .hint { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 3px 10px; cursor: pointer; font: inherit; font-size: 12px; color: var(--text); }
     .hint:hover { border-color: var(--teal); color: var(--teal-dark); }
-    .hero-video { margin: 0; }
-    .hero-video .demo-title { color: #FFFFFF; font-size: 15px; font-weight: 800; padding: 14px 18px; margin: 0; background: var(--teal); }
+    .hero-video { margin: 0; container-type: inline-size; }
+    .hero-video .demo-title { color: #FFFFFF; font-size: clamp(11px, 3.6cqi, 18px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 800; padding: 14px 18px; margin: 0; background: var(--teal); }
     .hero-video video { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 674; background: #0b1626; }
     .demo-meta { padding: 10px 20px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 10px; }
     .demo-meta b { color: var(--ink); }
