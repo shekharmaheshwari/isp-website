@@ -136,7 +136,8 @@
     .feature a.more:hover { text-decoration: underline; }
 
     .steps { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
-    .step { display: grid; grid-template-columns: 64px 1fr; gap: 20px; align-items: start; }
+    .step { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 20px; align-items: start; }
+    .step > div { min-width: 0; }
     .step-num { font-size: 30px; font-weight: 800; color: var(--teal); letter-spacing: -.02em; line-height: 1; padding-top: 14px; }
     .step h3 { font-size: 18px; margin: 10px 0 8px; }
     .code { position: relative; background: var(--navy); border-radius: 12px; }
@@ -204,12 +205,16 @@
       .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
       .uses { grid-template-columns: 1fr 1fr; }
       .features, .cards3 { grid-template-columns: 1fr; }
-      .step { grid-template-columns: 1fr; gap: 4px; }
+      .step { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+      .code pre { padding: 52px 16px 14px; font-size: 13px; }
       .compare th, .compare td { padding: 12px 10px; font-size: 13px; }
       .icon-link { display: none; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .feature { transition: none; } }
   </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DDGNVZTQCB"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DDGNVZTQCB');</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
