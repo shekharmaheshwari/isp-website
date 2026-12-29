@@ -84,14 +84,14 @@
   <use xlink:href="#isp" fill="#13243B"/>
   <use xlink:href="#name" fill="#13243B"/>
 
-  <!-- Tagline: extruded, lit face -->
-  <defs><text id="tag" x="213" y="194" font-size="33" font-weight="800" font-family="Montserrat, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Smarter Search. Easier Commerce.</text></defs>
-  <g>
-    <use xlink:href="#tag" fill="#05463A" transform="translate(1.40 2.00)"/>
-    <use xlink:href="#tag" fill="#065244" transform="translate(1.05 1.50)"/>
-    <use xlink:href="#tag" fill="#085F4F" transform="translate(0.70 1.00)"/>
-    <use xlink:href="#tag" fill="#096C5A" transform="translate(0.35 0.50)"/>
-    <use xlink:href="#tag" fill="url(#teal)"/>
-  </g>
-  <use xlink:href="#tag" fill="url(#gloss)"/>
+  <!-- Tagline: crisp face over one thin raised edge -->
+  <defs>
+    <text id="tag" x="213" y="194" font-size="33" font-weight="700" font-family="Montserrat, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Smarter Search. Easier Commerce.</text>
+    <linearGradient id="tagFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1CB797"/>
+      <stop offset="1" stop-color="#0F9A80"/>
+    </linearGradient>
+  </defs>
+  <use xlink:href="#tag" fill="#0A5C4D" fill-opacity="0.5" transform="translate(1 1.6)"/>
+  <use xlink:href="#tag" fill="url(#tagFace)"/>
 </svg>
