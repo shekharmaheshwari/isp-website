@@ -82,6 +82,9 @@
     .hints { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 12px; color: var(--muted); align-items: center; }
     .hint { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 3px 10px; cursor: pointer; font: inherit; font-size: 12px; color: var(--text); }
     .hint:hover { border-color: var(--teal); color: var(--teal-dark); }
+    .hero-video { margin: 0; }
+    .hero-video .demo-title { padding: 14px 18px; margin: 0; border-bottom: 1px solid var(--line); background: var(--bg-soft); }
+    .hero-video video { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 674; background: #0b1626; }
     .demo-meta { padding: 10px 20px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 10px; }
     .demo-meta b { color: var(--ink); }
     .why { color: var(--teal-dark); font-weight: 600; }
@@ -257,23 +260,10 @@
           <p class="hero-note">Free · Apache 2.0 · Runs anywhere Docker runs</p>
         </div>
 
-        <div class="demo" aria-label="Try a search demo">
-          <div class="demo-head">
-            <p class="demo-title">Try searching a sample garden store <span>· sample data, runs in your browser</span></p>
-            <label class="search">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <input id="q" type="search" placeholder="Search plants, pots, tools…" autocomplete="off" aria-label="Search the sample store" />
-            </label>
-            <div class="hints"><span>Try:</span>
-              <button class="hint" type="button">planter</button>
-              <button class="hint" type="button">plants for low light</button>
-              <button class="hint" type="button">gift under $20</button>
-              <button class="hint" type="button">monstra</button>
-            </div>
-          </div>
-          <div class="demo-meta" aria-live="polite"><span id="meta"></span><span id="why" class="why"></span></div>
-          <ul class="results" id="results"></ul>
-        </div>
+        <figure class="demo hero-video">
+          <p class="demo-title">Set up a store search in 3 minutes</p>
+          <video src="assets/videos/setup-in-3-min.mp4" poster="assets/videos/setup-in-3-min.jpg" autoplay muted loop playsinline preload="metadata" aria-label="ISP demo: building a store search in 3 minutes"></video>
+        </figure>
       </div>
     </div>
 
@@ -551,92 +541,6 @@ cp frontend/.env.example frontend/.env
   </footer>
 
   <script>
-    // Hero demo: a tiny in-browser imitation of what ISP does (prefix, typo-tolerant
-    // and meaning-based matching over sample products). Real ISP runs on your server.
-    const ITEMS = [
-      { t: 'Monstera Deliciosa', c: 'Plants', p: 34, e: '🌿', k: 'large tropical leafy houseplant bright indirect light' },
-      { t: 'Snake Plant', c: 'Plants', p: 22, e: '🪴', k: 'low light easy care air purifying beginner houseplant' },
-      { t: 'ZZ Plant', c: 'Plants', p: 26, e: '🌱', k: 'low light drought tolerant easy care office houseplant' },
-      { t: 'Pothos Golden', c: 'Plants', p: 14, e: '🍃', k: 'trailing low light easy care hanging houseplant gift' },
-      { t: 'Peace Lily', c: 'Plants', p: 19, e: '🌸', k: 'flowering low light shade houseplant gift' },
-      { t: 'Fiddle Leaf Fig', c: 'Plants', p: 48, e: '🌳', k: 'tall statement tree bright light houseplant' },
-      { t: '6" Ribbed Ceramic Pot', c: 'Pots', p: 18, e: '🏺', k: 'planter container ceramic drainage gift' },
-      { t: 'Hanging Macramé Planter', c: 'Pots', p: 16, e: '🧶', k: 'pot planter hanging boho gift' },
-      { t: 'Terracotta Pot Set of 3', c: 'Pots', p: 24, e: '🪴', k: 'planter container clay drainage' },
-      { t: 'Self-Watering Planter', c: 'Pots', p: 29, e: '💧', k: 'pot container reservoir easy care' },
-      { t: 'Brass Plant Mister', c: 'Tools', p: 15, e: '💦', k: 'spray humidity gift accessory' },
-      { t: 'Pruning Shears', c: 'Tools', p: 21, e: '✂️', k: 'scissors trim cutting tool gift' },
-      { t: 'Organic Potting Mix', c: 'Care', p: 12, e: '🟫', k: 'soil compost repotting' },
-      { t: 'Liquid Plant Food', c: 'Care', p: 9, e: '🧪', k: 'fertiliser fertilizer nutrients feed gift' },
-      { t: 'Grow Light Bar', c: 'Tools', p: 39, e: '💡', k: 'lamp led low light helper indoor' },
-      { t: 'Plant Lover Gift Box', c: 'Gifts', p: 45, e: '🎁', k: 'present bundle gift set' },
-    ];
-    // "Meaning" the semantic side picks up: words that point to the same idea.
-    const RELATED = { planter: ['pot', 'container'], pot: ['planter'], shade: ['low light'], dark: ['low light'],
-                      present: ['gift'], soil: ['potting mix'], fertilizer: ['plant food'], scissors: ['shears'] };
-    const STOP = new Set(['for', 'the', 'a', 'an', 'and', 'with', 'of', 'to', 'in', 'plants', 'plant']);
-
-    function lev(a, b) {                       // edit distance, for typo tolerance
-      const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
-      for (let j = 1; j <= b.length; j++) d[0][j] = j;
-      for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
-        d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
-      return d[a.length][b.length];
-    }
-    const words = s => s.toLowerCase().match(/[a-z0-9]+/g) || [];
-
-    function search(raw) {
-      let q = raw.toLowerCase().trim(), maxPrice = Infinity, why = [];
-      const m = q.match(/(?:under|below|less than)\s*\$?(\d+)/);
-      if (m) { maxPrice = +m[1]; q = q.replace(m[0], ''); why.push(`price ≤ $${m[1]}`); }
-      const phrases = [];
-      // Phrases are matched as one meaning, not word by word ("low light" isn't a lamp).
-      for (const ph of ['low light', 'easy care']) if (q.includes(ph)) { phrases.push(ph); q = q.replace(ph, ' '); why.push(`meaning: “${ph}”`); }
-      const terms = words(q).filter(w => !STOP.has(w) || words(q).length === 1);
-      for (const [k, v] of Object.entries(RELATED)) if (q.includes(k)) { phrases.push(...v); why.push(`“${k}” ≈ ${v.map(x => `“${x}”`).join(', ')}`); }
-      const out = [];
-      for (const it of ITEMS) {
-        if (it.p > maxPrice) continue;
-        const title = words(it.t), all = words(`${it.t} ${it.c} ${it.k}`), text = `${it.t} ${it.c} ${it.k}`.toLowerCase();
-        let score = 0, typo = false;
-        for (const t of terms) {
-          if (title.some(w => w.startsWith(t))) score += 3;
-          else if (all.some(w => w.startsWith(t))) score += 1.5;
-          else if (t.length >= 4 && all.some(w => lev(t, w.slice(0, t.length + 1)) <= 1 || lev(t, w) <= 1)) { score += 2; typo = true; }
-        }
-        for (const p of phrases) if (text.includes(p)) score += 3;
-        if (!terms.length && !phrases.length && maxPrice < Infinity) score = 1;
-        if (score > 0) out.push({ it, score, typo });
-      }
-      if (out.some(r => r.typo)) why.push('typo fixed');
-      out.sort((a, b) => b.score - a.score || a.it.p - b.it.p);
-      return { hits: out.map(r => r.it), why: [...new Set(why)] };
-    }
-
-    const $ = id => document.getElementById(id);
-    const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    function highlight(title, q) {
-      let h = esc(title);
-      for (const t of words(q).filter(w => w.length > 1 && !STOP.has(w)))
-        h = h.replace(new RegExp(`\\b(${t.replace(/[^a-z0-9]/g, '')})`, 'ig'), '<mark>$1</mark>');
-      return h;
-    }
-    function render() {
-      const q = $('q').value, t0 = performance.now();
-      const { hits, why } = q.trim() ? search(q) : { hits: ITEMS, why: [] };
-      const ms = Math.max(1, Math.round(performance.now() - t0));
-      $('meta').innerHTML = `Found <b>${hits.length}</b> of ${ITEMS.length} products in ${ms} ms`;
-      $('why').textContent = why.join(' · ');
-      $('results').innerHTML = hits.length ? hits.map(it => `
-        <li class="result"><span class="thumb" aria-hidden="true">${it.e}</span>
-          <div class="r-body"><div class="r-title">${highlight(it.t, q)}</div><div class="r-sub">${it.c}</div></div>
-          <span class="r-price">$${it.p}</span></li>`).join('')
-        : '<li class="empty">No results found. Try “pot” or “easy care”.</li>';
-    }
-    $('q').addEventListener('input', render);
-    document.querySelectorAll('.hint').forEach(b => b.addEventListener('click', () => { $('q').value = b.textContent; render(); $('q').focus(); }));
-    render();
-
     // Copy buttons on the quick start steps.
     document.querySelectorAll('.copy').forEach(btn => btn.addEventListener('click', async () => {
       const text = btn.previousElementSibling.innerText.split('\n').filter(l => !l.trim().startsWith('#')).join('\n').trim();
