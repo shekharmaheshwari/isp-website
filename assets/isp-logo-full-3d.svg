@@ -86,13 +86,11 @@
 
   <!-- Tagline: extruded, lit face -->
   <defs><text id="tag" x="213" y="194" font-size="33" font-weight="800" font-family="Montserrat, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Smarter Search. Easier Commerce.</text></defs>
-  <g filter="url(#softShadow)">
-    <use xlink:href="#tag" fill="#05463A" transform="translate(2.50 3.50)"/>
-    <use xlink:href="#tag" fill="#064E41" transform="translate(2.08 2.92)"/>
-    <use xlink:href="#tag" fill="#075748" transform="translate(1.67 2.33)"/>
-    <use xlink:href="#tag" fill="#085F4F" transform="translate(1.25 1.75)"/>
-    <use xlink:href="#tag" fill="#086756" transform="translate(0.83 1.17)"/>
-    <use xlink:href="#tag" fill="#09705D" transform="translate(0.42 0.58)"/>
+  <g>
+    <use xlink:href="#tag" fill="#05463A" transform="translate(1.40 2.00)"/>
+    <use xlink:href="#tag" fill="#065244" transform="translate(1.05 1.50)"/>
+    <use xlink:href="#tag" fill="#085F4F" transform="translate(0.70 1.00)"/>
+    <use xlink:href="#tag" fill="#096C5A" transform="translate(0.35 0.50)"/>
     <use xlink:href="#tag" fill="url(#teal)"/>
   </g>
   <use xlink:href="#tag" fill="url(#gloss)"/>
