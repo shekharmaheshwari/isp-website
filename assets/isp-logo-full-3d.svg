@@ -99,10 +99,10 @@
   <use xlink:href="#isp" fill="url(#gloss)"/>
 
   <!-- Name: shallow extrusion -->
-  <use xlink:href="#name" fill="#0A1626" transform="translate(1.5 2)"/>
+  <use xlink:href="#name" fill="#0A1626" fill-opacity="0.55" transform="translate(0.8 1.2)"/>
   <use xlink:href="#name" fill="url(#navy)"/>
 
   <!-- Tagline -->
-  <text x="215" y="188" font-size="28" font-weight="700" fill="#0A6B59" font-family="Montserrat, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Smarter Search. Easier Commerce.</text>
+  <text x="214.7" y="187" font-size="28" font-weight="700" fill="#0A6B59" fill-opacity="0.5" font-family="Montserrat, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Smarter Search. Easier Commerce.</text>
   <text x="214" y="186" font-size="28" font-weight="700" fill="url(#tealText)" font-family="Montserrat, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Smarter Search. Easier Commerce.</text>
 </svg>
