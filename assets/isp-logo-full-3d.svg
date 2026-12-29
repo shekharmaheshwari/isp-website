@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 730 212" width="730" height="212" role="img" aria-label="ISP, Intelligent Search Platform: Smarter Search. Easier Commerce.">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 214" width="800" height="214" role="img" aria-label="ISP, Intelligent Search Platform: Smarter Search. Easier Commerce.">
   <title>ISP, Intelligent Search Platform</title>
   <defs>
     <!-- Navy face: lit from the top -->
@@ -80,29 +80,20 @@
     <circle cx="122" cy="86" r="11" fill="url(#ball)"/>
   </g>
 
-  <!-- "ISP": extruded letters with a lit face and gloss -->
-  <g filter="url(#shadow)">
-    <use xlink:href="#isp" fill="#060E19" transform="translate(5.00 6.00)"/>
-    <use xlink:href="#isp" fill="#07101C" transform="translate(4.58 5.50)"/>
-    <use xlink:href="#isp" fill="#08121F" transform="translate(4.17 5.00)"/>
-    <use xlink:href="#isp" fill="#091422" transform="translate(3.75 4.50)"/>
-    <use xlink:href="#isp" fill="#0A1525" transform="translate(3.33 4.00)"/>
-    <use xlink:href="#isp" fill="#0B1728" transform="translate(2.92 3.50)"/>
-    <use xlink:href="#isp" fill="#0C192A" transform="translate(2.50 3.00)"/>
-    <use xlink:href="#isp" fill="#0D1B2D" transform="translate(2.08 2.50)"/>
-    <use xlink:href="#isp" fill="#0E1D30" transform="translate(1.67 2.00)"/>
-    <use xlink:href="#isp" fill="#0F1E33" transform="translate(1.25 1.50)"/>
-    <use xlink:href="#isp" fill="#102036" transform="translate(0.83 1.00)"/>
-    <use xlink:href="#isp" fill="#112239" transform="translate(0.42 0.50)"/>
-    <use xlink:href="#isp" fill="url(#navy)"/>
+  <!-- "ISP" and name: flat -->
+  <use xlink:href="#isp" fill="#13243B"/>
+  <use xlink:href="#name" fill="#13243B"/>
+
+  <!-- Tagline: extruded, lit face -->
+  <defs><text id="tag" x="213" y="194" font-size="33" font-weight="800" font-family="Montserrat, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Smarter Search. Easier Commerce.</text></defs>
+  <g filter="url(#softShadow)">
+    <use xlink:href="#tag" fill="#05463A" transform="translate(2.50 3.50)"/>
+    <use xlink:href="#tag" fill="#064E41" transform="translate(2.08 2.92)"/>
+    <use xlink:href="#tag" fill="#075748" transform="translate(1.67 2.33)"/>
+    <use xlink:href="#tag" fill="#085F4F" transform="translate(1.25 1.75)"/>
+    <use xlink:href="#tag" fill="#086756" transform="translate(0.83 1.17)"/>
+    <use xlink:href="#tag" fill="#09705D" transform="translate(0.42 0.58)"/>
+    <use xlink:href="#tag" fill="url(#teal)"/>
   </g>
-  <use xlink:href="#isp" fill="url(#gloss)"/>
-
-  <!-- Name: shallow extrusion -->
-  <use xlink:href="#name" fill="#0A1626" fill-opacity="0.55" transform="translate(0.8 1.2)"/>
-  <use xlink:href="#name" fill="url(#navy)"/>
-
-  <!-- Tagline -->
-  <text x="214.7" y="187" font-size="28" font-weight="700" fill="#0A6B59" fill-opacity="0.5" font-family="Montserrat, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Smarter Search. Easier Commerce.</text>
-  <text x="214" y="186" font-size="28" font-weight="700" fill="url(#tealText)" font-family="Montserrat, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">Smarter Search. Easier Commerce.</text>
+  <use xlink:href="#tag" fill="url(#gloss)"/>
 </svg>
