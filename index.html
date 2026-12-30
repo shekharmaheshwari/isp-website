@@ -158,7 +158,7 @@
     .video-card video { width: 100%; border-radius: 12px; aspect-ratio: 16 / 9; background: #0b1626; }
     .caption { text-align: center; color: var(--muted); font-size: 14px; margin: 16px 0 0; }
 
-    .playlist { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 980px; margin: 18px auto 0; }
+    .playlist { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 980px; margin: 18px auto 0; }
     .pl-item { display: flex; flex-direction: column; gap: 8px; text-align: left; padding: 8px; border-radius: 14px; border: 1px solid var(--line);
                background: #fff; cursor: pointer; font: inherit; color: var(--ink); transition: border-color .15s, box-shadow .15s, transform .15s; }
     .pl-item:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(19,36,59,.10); }
@@ -168,6 +168,7 @@
     .pl-time { position: absolute; right: 6px; bottom: 6px; background: rgba(11,22,38,.85); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 6px; }
     .pl-title { font-size: 14px; font-weight: 700; line-height: 1.3; padding: 0 2px; }
     .pl-sub { font-size: 12px; color: var(--muted); line-height: 1.4; padding: 0 2px 2px; }
+    @media (max-width: 900px) { .playlist { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 700px) { .playlist { grid-template-columns: 1fr; } }
 
     .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
@@ -431,6 +432,12 @@ cp frontend/.env.example frontend/.env
             <span class="pl-thumb"><img src="assets/videos/menu-and-chat.jpg" alt="" loading="lazy" /><span class="pl-time" id="chat-len">2:11</span></span>
             <span class="pl-title">Menu &amp; chat assistant</span>
             <span class="pl-sub">Header links to saved searches, and an AI assistant per tab that answers with products</span>
+          </button>
+          <button class="pl-item" role="listitem" data-src="assets/videos/isp-product-page-designer.mp4" data-poster="assets/videos/product-page-designer.jpg"
+                  data-desc="Design product pages: a grid, drag-and-drop components, settings per device, and optional CSS.">
+            <span class="pl-thumb"><img src="assets/videos/product-page-designer.jpg" alt="" loading="lazy" /><span class="pl-time">1:43</span></span>
+            <span class="pl-title">Product page designer</span>
+            <span class="pl-sub">Grid layout, drag-and-drop, ⚙ settings for desktop, tablet and mobile, product page CSS</span>
           </button>
         </div>
         <script>
