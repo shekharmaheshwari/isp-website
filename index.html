@@ -192,7 +192,7 @@
 
     footer { background: var(--navy); color: #a9b8c9; padding: 56px 0 28px; font-size: 14px; }
     .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
-    .foot-brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; font-size: 18px; margin-bottom: 10px; }
+    .foot-brand { display: inline-flex; text-decoration: none; align-items: center; gap: 10px; color: #fff; font-weight: 800; font-size: 18px; margin-bottom: 10px; }
     .foot-brand img { width: 30px; height: 30px; background: #fff; border-radius: 8px; padding: 3px; }
     footer h4 { color: #fff; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 4px 0 12px; }
     footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
@@ -251,7 +251,7 @@
 
   <header>
     <div class="wrap nav">
-      <a class="brand" href="#top" aria-label="ISP, Intelligent Search Platform: home"><img src="assets/isp-logo-full-3d-dark.svg" alt="ISP, Intelligent Search Platform: Smarter Search. Easier Commerce." width="241" height="60" /></a>
+      <a class="brand" href="https://github.com/intelligentplatforms/intelligent-search-platform" aria-label="ISP open source on GitHub"><img src="assets/isp-logo-full-3d-dark.svg" alt="ISP, Intelligent Search Platform: Smarter Search. Easier Commerce." width="241" height="60" /></a>
       <nav class="nav-links" aria-label="Main">
         <a href="#features">Features</a>
         <a href="#compare">Why ISP</a>
@@ -625,7 +625,7 @@ cp frontend/.env.example frontend/.env
     <div class="wrap">
       <div class="foot-grid">
         <div>
-          <div class="foot-brand"><img src="assets/isp-logo.svg" alt="" width="30" height="30" />ISP</div>
+          <a class="foot-brand" href="https://github.com/intelligentplatforms/intelligent-search-platform" aria-label="ISP open source on GitHub"><img src="assets/isp-logo.svg" alt="" width="30" height="30" />ISP</a>
           <p>Intelligent Search Platform.<br />Smarter search. Easier commerce.</p>
         </div>
         <div><h4>Product</h4><ul>
