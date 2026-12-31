@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ISP — Intelligent Search Platform | Open-source AI search for stores and content</title>
-  <meta name="description" content="ISP is an open-source, self-hosted AI search platform. Connect Shopify, REST APIs, websites or Google Sheets, get hybrid keyword + semantic search, and publish a storefront search page in minutes." />
+  <meta name="description" content="ISP is an open-source, self-hosted AI search platform. Connect Shopify, REST APIs, websites, Google Sheets, JSON files or AWS S3, get hybrid keyword + semantic search, and publish a storefront search page in minutes." />
   <link rel="canonical" href="https://www.intelligentsearchplatform.com/" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
@@ -337,7 +337,7 @@
         <table class="compare">
           <thead><tr><th scope="col">What you get</th><th scope="col">Search engine alone</th><th scope="col" class="isp">ISP</th></tr></thead>
           <tbody>
-            <tr><td>Connectors for Shopify, REST APIs, websites and Google Sheets</td><td><span class="no">—</span></td><td><span class="yes" aria-label="Yes">✓</span></td></tr>
+            <tr><td>Connectors for Shopify, REST APIs, websites, Google Sheets, JSON files and AWS S3</td><td><span class="no">—</span></td><td><span class="yes" aria-label="Yes">✓</span></td></tr>
             <tr><td>Embeddings generated and kept in sync with your data</td><td><span class="partial">You wire it up</span></td><td><span class="yes" aria-label="Yes">✓</span></td></tr>
             <tr><td>Boost rules, featured items and synonyms in an admin UI</td><td><span class="partial">API only</span></td><td><span class="yes" aria-label="Yes">✓</span></td></tr>
             <tr><td>Storefront search page builder, no front-end code</td><td><span class="no">—</span></td><td><span class="yes" aria-label="Yes">✓</span></td></tr>
@@ -362,7 +362,7 @@
             <a class="more" href="https://github.com/intelligentplatforms/intelligent-search-platform#hybrid-search">How ranking works →</a></article>
           <article class="feature"><span class="ghost" aria-hidden="true">🔌</span><div class="art" aria-hidden="true">🔌</div>
             <h3>Connect any source</h3>
-            <p>Shopify, REST APIs (paste a curl command and the form fills itself), websites, Google Sheets and JSON files, with scheduled reindexing.</p>
+            <p>Shopify, REST APIs (paste a curl command and the form fills itself), websites, Google Sheets, JSON files and AWS S3 (JSON, CSV, PDF, Word and more), with scheduled reindexing.</p>
             <a class="more" href="https://github.com/intelligentplatforms/intelligent-search-platform#core-concepts">Connectors →</a></article>
           <article class="feature"><span class="ghost" aria-hidden="true">🛍️</span><div class="art" aria-hidden="true">🛍️</div>
             <h3>Site Builder</h3>
@@ -572,6 +572,7 @@ cp frontend/.env.example frontend/.env
             <span class="chip">Websites<small>sitemap or link crawl</small></span>
             <span class="chip">Google Sheets<small>service account</small></span>
             <span class="chip">JSON files<small>local data</small></span>
+            <span class="chip">AWS S3<small>JSON, CSV, PDF, Word</small></span>
           </div>
         </div>
         <div class="chip-group">
