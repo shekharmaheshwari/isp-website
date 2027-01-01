@@ -67,6 +67,9 @@
               radial-gradient(900px 420px at 90% 0%, rgba(20,163,139,.10), transparent 60%),
               radial-gradient(700px 380px at 0% 100%, rgba(19,36,59,.06), transparent 60%); }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 48px; align-items: stretch; }
+    .storyboard { margin: 8px 0 40px; }
+    .storyboard figcaption { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-dark); margin: 0 0 12px; }
+    .storyboard img { width: 100%; height: auto; display: block; }
     .hero-copy { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
     .hero-copy > * { margin-top: 0; margin-bottom: 0; }
     .hero h1 { font-size: clamp(38px, 5.2vw, 62px); margin: 14px 0 20px; }
@@ -293,6 +296,17 @@
           <video src="assets/videos/isp-basket-bowl-end-to-end.mp4" poster="assets/videos/basket-bowl-end-to-end.jpg" autoplay muted loop playsinline preload="metadata" aria-label="ISP demo: from indexing to a paid order, end to end"></video>
         </figure>
       </div>
+    </div>
+
+    <div class="wrap">
+      <figure class="storyboard">
+        <figcaption>The whole demo at a glance</figcaption>
+        <picture>
+          <source media="(max-width: 700px)" srcset="assets/storyboard-end-to-end-m.jpg" />
+          <img src="assets/storyboard-end-to-end.jpg" width="2400" height="896" loading="lazy"
+               alt="Eight steps: 1 paste a curl command for your catalogue, 2 index with filters and chat fields, 3 one pipeline over both indexes, 4 design in Site Builder, 5 search with an AI overview, 6 chat assistant with product cards, 7 product page and cart, 8 Stripe checkout and the paid order in the Orders app." />
+        </picture>
+      </figure>
     </div>
 
     <div class="wrap">
