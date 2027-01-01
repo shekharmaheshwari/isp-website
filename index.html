@@ -70,9 +70,9 @@
     .storyboard { margin: 8px 0 40px; }
     .storyboard figcaption { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-dark); margin: 0 0 12px; }
     .storyboard img { width: 100%; height: auto; display: block; }
-    .hero-copy { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+    .hero-copy { display: flex; flex-direction: column; justify-content: center; gap: 16px; }
     .hero-copy > * { margin-top: 0; margin-bottom: 0; }
-    .hero h1 { font-size: clamp(38px, 5.2vw, 62px); margin: 14px 0 20px; }
+    .hero h1 { font-size: clamp(38px, 5.2vw, 62px); margin: 0; }
     .hero h1 strong { color: var(--ink); }
     .hero h1 .accent { color: var(--teal); font-weight: 800; white-space: nowrap; }
     .lead { font-size: 19px; max-width: 540px; margin: 0 0 30px; }
@@ -90,10 +90,16 @@
     .hints { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 12px; color: var(--muted); align-items: center; }
     .hint { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 3px 10px; cursor: pointer; font: inherit; font-size: 12px; color: var(--text); }
     .hint:hover { border-color: var(--teal); color: var(--teal-dark); }
-    .hero-video { margin: 0; container-type: inline-size; }
+    .hero-media { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .hero-media-head { text-align: center; }
+    .hero-media-head h2 { margin: 6px 0 0; font-size: clamp(24px, 2.4vw, 34px); }
+    .hero-media .hero-video { flex: 1 1 auto; }
+    .hero-video { margin: 0; container-type: inline-size; display: flex; flex-direction: column; background: #0b1626; }
     .hero-video .demo-title { color: #FFFFFF; font-size: clamp(11px, 3.6cqi, 18px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 800; padding: 14px 18px; margin: 0; background: var(--teal); }
+    .hero-video .demo-title { padding: 9px 18px 1px; line-height: 1.25; }
+    .hero-media-sub { margin: 8px auto 0; max-width: 62ch; color: var(--navy); font-size: clamp(13px, 1vw, 15px); line-height: 1.45; font-weight: 400; }
     @media (max-width: 620px) { .hero-video .demo-title { white-space: normal; font-size: 15px; } }
-    .hero-video video { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 674; background: #0b1626; }
+    .hero-video video { display: block; width: 100%; flex: 1 1 auto; min-height: 0; aspect-ratio: 1200 / 674; object-fit: contain; background: #0b1626; }
     .demo-meta { padding: 10px 20px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 10px; }
     .demo-meta b { color: var(--ink); }
     .why { color: var(--teal-dark); font-weight: 600; }
@@ -281,7 +287,6 @@
     <div class="hero" id="top">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow">No search team required</span>
           <h1><strong>AI-Powered Search,</strong><br />Open Source &amp; <span class="accent">Self-Hosted</span></h1>
           <p class="lead">Connect your Shopify store, website, Google Sheet or any REST API. ISP indexes it, understands what shoppers mean, and gives you a storefront search page in minutes.</p>
           <div class="cta-row">
@@ -291,10 +296,16 @@
           <p class="hero-note">Free · Apache 2.0 · Runs anywhere Docker runs</p>
         </div>
 
+        <div class="hero-media">
+          <div class="hero-media-head">
+            <span class="eyebrow">See it in action</span>
+            <h2>From data to a <strong>live AI store</strong> in minutes</h2>
+            <p class="hero-media-sub">Import and index your product data, enable AI search, and launch with checkout and payments ready.</p>
+          </div>
         <figure class="demo hero-video">
-          <p class="demo-title">Launch your AI-powered online store in minutes</p>
-          <video src="assets/videos/isp-basket-bowl-end-to-end.mp4" poster="assets/videos/basket-bowl-end-to-end.jpg" autoplay muted loop playsinline preload="metadata" aria-label="ISP demo: from indexing to a paid order, end to end"></video>
+          <video src="assets/videos/isp-basket-bowl-end-to-end.mp4" poster="assets/videos/basket-bowl-end-to-end.jpg" controls playsinline preload="metadata" aria-label="ISP demo: from indexing to a paid order, end to end"></video>
         </figure>
+        </div>
       </div>
     </div>
 
