@@ -6,6 +6,7 @@
     var prev = root.querySelector('.dc-prev');
     var next = root.querySelector('.dc-next');
     var dots = root.querySelector('.dc-dots');
+    var count = root.querySelector('.dc-count');
     var current = 0;
 
     slides.forEach(function (_, i) {
@@ -37,6 +38,7 @@
     }
 
     function render() {
+      if (count) count.textContent = '(' + (current + 1) + ' of ' + slides.length + ' steps)';
       prev.disabled = current === 0;
       next.disabled = current === slides.length - 1;
       Array.prototype.forEach.call(dots.children, function (d, i) {

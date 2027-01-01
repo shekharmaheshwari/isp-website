@@ -25,3 +25,4 @@
   .dc-prev { left: 6px; }
   .dc-next { right: 6px; }
 }
+.demo-carousel .dc-count { color: var(--muted); font-weight: 600; letter-spacing: .06em; }
