@@ -89,6 +89,7 @@
     .hint:hover { border-color: var(--teal); color: var(--teal-dark); }
     .hero-video { margin: 0; container-type: inline-size; }
     .hero-video .demo-title { color: #FFFFFF; font-size: clamp(11px, 3.6cqi, 18px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 800; padding: 14px 18px; margin: 0; background: var(--teal); }
+    @media (max-width: 620px) { .hero-video .demo-title { white-space: normal; font-size: 15px; } }
     .hero-video video { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 674; background: #0b1626; }
     .demo-meta { padding: 10px 20px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 10px; }
     .demo-meta b { color: var(--ink); }
@@ -288,7 +289,7 @@
         </div>
 
         <figure class="demo hero-video">
-          <p class="demo-title">Your AI-powered store, from index to payment</p>
+          <p class="demo-title">Launch your store, from catalogue to checkout, in minutes</p>
           <video src="assets/videos/isp-basket-bowl-end-to-end.mp4" poster="assets/videos/basket-bowl-end-to-end.jpg" autoplay muted loop playsinline preload="metadata" aria-label="ISP demo: from indexing to a paid order, end to end"></video>
         </figure>
       </div>
