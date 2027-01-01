@@ -66,7 +66,7 @@
     .hero { padding: 72px 0 56px; background:
               radial-gradient(900px 420px at 90% 0%, rgba(20,163,139,.10), transparent 60%),
               radial-gradient(700px 380px at 0% 100%, rgba(19,36,59,.06), transparent 60%); }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 48px; align-items: stretch; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 48px; align-items: center; }
     .storyboard { margin: 8px 0 40px; }
     .storyboard figcaption { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-dark); margin: 0 0 12px; }
     .storyboard img { width: 100%; height: auto; display: block; }
@@ -93,13 +93,13 @@
     .hero-media { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
     .hero-media-head { text-align: center; }
     .hero-media-head h2 { margin: 6px 0 0; font-size: clamp(24px, 2.4vw, 34px); }
-    .hero-media .hero-video { flex: 1 1 auto; }
+    .hero-media .hero-video { flex: none; }
     .hero-video { margin: 0; container-type: inline-size; display: flex; flex-direction: column; background: #0b1626; }
     .hero-video .demo-title { color: #FFFFFF; font-size: clamp(11px, 3.6cqi, 18px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 800; padding: 14px 18px; margin: 0; background: var(--teal); }
     .hero-video .demo-title { padding: 9px 18px 1px; line-height: 1.25; }
     .hero-media-sub { margin: 8px auto 0; max-width: 62ch; color: var(--navy); font-size: clamp(13px, 1vw, 15px); line-height: 1.45; font-weight: 400; }
     @media (max-width: 620px) { .hero-video .demo-title { white-space: normal; font-size: 15px; } }
-    .hero-video video { display: block; width: 100%; flex: 1 1 auto; min-height: 0; aspect-ratio: 1200 / 674; object-fit: contain; background: #0b1626; }
+    .hero-video video { display: block; width: 100%; flex: none; aspect-ratio: 1440 / 900; object-fit: contain; background: #0b1626; }
     .demo-meta { padding: 10px 20px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 10px; }
     .demo-meta b { color: var(--ink); }
     .why { color: var(--teal-dark); font-weight: 600; }
