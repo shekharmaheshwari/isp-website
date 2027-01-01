@@ -161,7 +161,7 @@
     .video-card video { width: 100%; border-radius: 12px; aspect-ratio: 16 / 9; background: #0b1626; }
     .caption { text-align: center; color: var(--muted); font-size: 14px; margin: 16px 0 0; }
 
-    .playlist { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; max-width: 1100px; margin: 18px auto 0; }
+    .playlist { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 1100px; margin: 18px auto 0; }
     .pl-item { display: flex; flex-direction: column; gap: 8px; text-align: left; padding: 8px; border-radius: 14px; border: 1px solid var(--line);
                background: #fff; cursor: pointer; font: inherit; color: var(--ink); transition: border-color .15s, box-shadow .15s, transform .15s; }
     .pl-item:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(19,36,59,.10); }
@@ -498,14 +498,20 @@ cp frontend/.env.example frontend/.env
           <h2>From data to <strong>live search</strong>, start to finish</h2>
         </div>
         <div class="video-card">
-          <video id="demo-player" controls preload="metadata" playsinline poster="assets/videos/index-to-storefront.jpg">
-            <source src="assets/videos/isp-index-to-storefront.mp4" type="video/mp4" />
-            Your browser can't play this video. <a href="assets/videos/isp-index-to-storefront.mp4">Download it</a>.
+          <video id="demo-player" controls preload="metadata" playsinline poster="assets/videos/basket-bowl-end-to-end.jpg">
+            <source src="assets/videos/isp-basket-bowl-end-to-end.mp4" type="video/mp4" />
+            Your browser can't play this video. <a href="assets/videos/isp-basket-bowl-end-to-end.mp4">Download it</a>.
           </video>
         </div>
-        <p class="caption" id="demo-now">Index → pipeline → storefront: search, photo search, personalisation and the cart.</p>
+        <p class="caption" id="demo-now">Launch a store end to end: indexes, filters, chat, Site Builder, product pages, cart and a Stripe test payment.</p>
         <div class="playlist" role="list" aria-label="Demo videos">
-          <button class="pl-item" role="listitem" aria-current="true" data-src="assets/videos/isp-index-to-storefront.mp4" data-poster="assets/videos/index-to-storefront.jpg"
+          <button class="pl-item" role="listitem" aria-current="true" data-id="end-to-end" data-src="assets/videos/isp-basket-bowl-end-to-end.mp4" data-poster="assets/videos/basket-bowl-end-to-end.jpg"
+                  data-desc="Launch a store end to end: indexes, filters, chat, Site Builder, product pages, cart and a Stripe test payment.">
+            <span class="pl-thumb"><img src="assets/videos/basket-bowl-end-to-end.jpg" alt="" loading="lazy" /><span class="pl-time">3:48</span></span>
+            <span class="pl-title">Catalogue to checkout, end to end</span>
+            <span class="pl-sub">Basket &amp; Bowl: two indexes, filters, AI overview, chat, banner, product page, cart, Stripe payment, Orders</span>
+          </button>
+          <button class="pl-item" role="listitem" data-src="assets/videos/isp-index-to-storefront.mp4" data-poster="assets/videos/index-to-storefront.jpg"
                   data-desc="Index → pipeline → storefront: search, photo search, personalisation and the cart.">
             <span class="pl-thumb"><img src="assets/videos/index-to-storefront.jpg" alt="" loading="lazy" /><span class="pl-time">3:20</span></span>
             <span class="pl-title">From three APIs to a storefront</span>
