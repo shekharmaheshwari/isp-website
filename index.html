@@ -255,6 +255,7 @@
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DDGNVZTQCB"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DDGNVZTQCB');</script>
+  <link rel="stylesheet" href="assets/css/demo-carousel.css" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -310,14 +311,48 @@
     </div>
 
     <div class="wrap">
-      <figure class="storyboard">
-        <figcaption>The whole demo at a glance</figcaption>
-        <picture>
-          <source media="(max-width: 700px)" srcset="assets/storyboard-end-to-end-m.jpg" />
-          <img src="assets/storyboard-end-to-end.jpg" width="2400" height="896" loading="lazy"
-               alt="Eight steps: 1 paste a curl command for your catalogue, 2 index with filters and chat fields, 3 one pipeline over both indexes, 4 design in Site Builder, 5 search with an AI overview, 6 chat assistant with product cards, 7 product page and cart, 8 Stripe checkout and the paid order in the Orders app." />
-        </picture>
-      </figure>
+      <section class="demo-carousel" data-demo-carousel aria-roledescription="carousel" aria-label="The whole demo at a glance">
+        <p class="dc-label">The whole demo at a glance</p>
+        <div class="dc-frame">
+          <div class="dc-track" tabindex="0">
+          <figure class="dc-slide" role="group" aria-roledescription="slide" aria-label="Step 1 of 8">
+            <img src="assets/carousel/step-1.jpg" width="1200" height="650" loading="lazy" alt="Create Index dialog with a curl command pasted into the REST connector" />
+            <figcaption><span class="dc-step">1</span><h3>Your catalogue</h3><p>Paste a curl command; products and recipes from any REST API</p></figcaption>
+          </figure>
+          <figure class="dc-slide" role="group" aria-roledescription="slide" aria-label="Step 2 of 8">
+            <img src="assets/carousel/step-2.jpg" width="1200" height="650" loading="lazy" alt="Field settings with five fields marked as filters" />
+            <figcaption><span class="dc-step">2</span><h3>Index, filters &amp; chat</h3><p>Five filters per index, plus facts the assistant can use</p></figcaption>
+          </figure>
+          <figure class="dc-slide" role="group" aria-roledescription="slide" aria-label="Step 3 of 8">
+            <img src="assets/carousel/step-3.jpg" width="1200" height="650" loading="lazy" alt="Pipeline search test for chicken returning products and recipes" />
+            <figcaption><span class="dc-step">3</span><h3>One pipeline</h3><p>Both indexes become tabs; test with one query</p></figcaption>
+          </figure>
+          <figure class="dc-slide" role="group" aria-roledescription="slide" aria-label="Step 4 of 8">
+            <img src="assets/carousel/step-4.jpg" width="1200" height="650" loading="lazy" alt="Site Builder editing the Basket and Bowl store page with a banner" />
+            <figcaption><span class="dc-step">4</span><h3>Site Builder</h3><p>Brand colours, banner, 4 per row, then publish</p></figcaption>
+          </figure>
+          <figure class="dc-slide" role="group" aria-roledescription="slide" aria-label="Step 5 of 8">
+            <img src="assets/carousel/step-5.jpg" width="1200" height="650" loading="lazy" alt="Storefront search results with an AI overview above product cards" />
+            <figcaption><span class="dc-step">5</span><h3>Search &amp; AI overview</h3><p>Hybrid search with a short answer and sources</p></figcaption>
+          </figure>
+          <figure class="dc-slide" role="group" aria-roledescription="slide" aria-label="Step 6 of 8">
+            <img src="assets/carousel/step-6.jpg" width="1200" height="650" loading="lazy" alt="Chat assistant answering a gift question with a product card" />
+            <figcaption><span class="dc-step">6</span><h3>Chat assistant</h3><p>Asks in plain words, answers with product cards</p></figcaption>
+          </figure>
+          <figure class="dc-slide" role="group" aria-roledescription="slide" aria-label="Step 7 of 8">
+            <img src="assets/carousel/step-7.jpg" width="1200" height="650" loading="lazy" alt="Product page for a perfume with the mini cart open" />
+            <figcaption><span class="dc-step">7</span><h3>Product page &amp; cart</h3><p>Prices come from the index, never the browser</p></figcaption>
+          </figure>
+          <figure class="dc-slide" role="group" aria-roledescription="slide" aria-label="Step 8 of 8">
+            <img src="assets/carousel/step-8.jpg" width="1200" height="650" loading="lazy" alt="Orders app listing paid orders with an order receipt open" />
+            <figcaption><span class="dc-step">8</span><h3>Stripe checkout, order paid</h3><p>Webhook-confirmed, listed in the Orders app</p></figcaption>
+          </figure>
+          </div>
+          <button type="button" class="dc-btn dc-prev" aria-label="Previous step">&#8592;</button>
+          <button type="button" class="dc-btn dc-next" aria-label="Next step">&#8594;</button>
+        </div>
+        <div class="dc-dots"></div>
+      </section>
     </div>
 
     <div class="wrap">
@@ -692,5 +727,6 @@ cp frontend/.env.example frontend/.env
       setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
     }));
   </script>
+  <script src="assets/js/demo-carousel.js" defer></script>
 </body>
 </html>

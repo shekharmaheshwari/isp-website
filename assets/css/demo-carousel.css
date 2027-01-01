@@ -1,0 +1,27 @@
+/* "The whole demo at a glance" carousel */
+.demo-carousel { max-width: 1080px; margin: 8px auto 40px; }
+.demo-carousel .dc-label { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-dark); margin: 0 0 12px; }
+.dc-frame { position: relative; }
+.dc-track { display: flex; overflow-x: auto; padding: 6px 6px 40px; margin: -6px -6px -40px; scroll-padding: 0 6px; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; gap: 24px; }
+.dc-track::-webkit-scrollbar { display: none; }
+.dc-slide { flex: 0 0 100%; scroll-snap-align: center; margin: 0; display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.dc-slide img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 20px 50px rgba(19,36,59,.12); }
+.dc-step { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 800; font-size: 15px; }
+.dc-slide h3 { margin: 14px 0 8px; font-size: clamp(20px, 1.9vw, 28px); color: var(--navy); }
+.dc-slide p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
+.dc-slide figcaption { padding-right: 36px; }
+.dc-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--navy); font-size: 20px; cursor: pointer; box-shadow: 0 6px 18px rgba(19,36,59,.14); }
+.dc-btn:hover { border-color: var(--teal); color: var(--teal-dark); }
+.dc-btn:disabled { opacity: .35; cursor: default; }
+.dc-prev { left: -22px; }
+.dc-next { right: -22px; }
+.dc-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+.dc-dot { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; background: #cfd8e0; cursor: pointer; }
+.dc-dot[aria-current="true"] { background: var(--teal); width: 26px; border-radius: 5px; }
+@media (max-width: 800px) {
+  .dc-slide { grid-template-columns: 1fr; gap: 14px; }
+  .dc-slide figcaption { padding-right: 0; }
+  .dc-btn { top: 32%; width: 38px; height: 38px; font-size: 17px; }
+  .dc-prev { left: 6px; }
+  .dc-next { right: 6px; }
+}
